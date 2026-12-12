@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор случайных символов</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <p class="eyebrow">Лабораторная работа № 10</p>
+            <h1>Генератор случайных символов</h1>
+            <p class="subtitle">Настройте длину и выберите группы символов для генерации.</p>
+        </header>
+
+        <section class="generator-card">
+            <div class="settings">
+                <div class="length-block">
+                    <label for="lengthInput">Длина результата</label>
+                    <input type="number" id="lengthInput" min="4" max="32" step="1" value="12">
+                    <p class="field-hint">От 4 до 32 символов</p>
+                </div>
+
+                <div class="groups-block">
+                    <h2>Какие символы использовать?</h2>
+                    <div class="checkbox-grid">
+                        <label class="check-option">
+                            <input type="checkbox" id="lowercaseCheckbox" checked>
+                            <span class="fake-check"></span>
+                            <span>Строчные буквы <small>a–z</small></span>
+                        </label>
+                        <label class="check-option">
+                            <input type="checkbox" id="uppercaseCheckbox" checked>
+                            <span class="fake-check"></span>
+                            <span>Заглавные буквы <small>A–Z</small></span>
+                        </label>
+                        <label class="check-option">
+                            <input type="checkbox" id="digitsCheckbox" checked>
+                            <span class="fake-check"></span>
+                            <span>Цифры <small>0–9</small></span>
+                        </label>
+                        <label class="check-option">
+                            <input type="checkbox" id="specialCheckbox">
+                            <span class="fake-check"></span>
+                            <span>Спецсимволы <small>! @ # $ % &amp; * ?</small></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" id="generateButton" class="primary-button">Сгенерировать</button>
+            </div>
+
+            <div class="result-panel">
+                <div class="result-heading">
+                    <div>
+                        <p class="eyebrow">Ваш результат</p>
+                        <h2>Случайная строка</h2>
+                    </div>
+                    <span class="result-icon">✳</span>
+                </div>
+                <div class="result-output">
+                    <code id="resultText">Нажмите «Сгенерировать»</code>
+                </div>
+                <div class="result-bottom">
+                    <p id="resultLength" class="result-length">Длина: —</p>
+                    <button type="button" id="copyButton" class="copy-button" disabled>Скопировать</button>
+                </div>
+                <p id="message" class="message" role="status" aria-live="polite">Выберите настройки и создайте строку.</p>
+            </div>
+        </section>
+
+        <footer class="page-footer">Новая строка создаётся при каждом нажатии кнопки.</footer>
+    </main>
+</body>
+</html>
